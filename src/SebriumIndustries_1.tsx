@@ -156,7 +156,7 @@ const PROJECTS = [
   {
     id: "01",
     name: "ScheduleSnap",
-    logo: "/project-logos/schedulesnap.svg",
+    logo: "/project-logos/schedulesnap.svg?v=2",
     href: "https://schedulesnap.sebrium.com",
     desc: "Turn your school schedule into a clean app.",
     cta: "View Project ↗",
@@ -164,7 +164,7 @@ const PROJECTS = [
   {
     id: "02",
     name: "BellBoard",
-    logo: "/project-logos/bellboard.svg",
+    logo: "/project-logos/bellboard.svg?v=2",
     href: "https://bellboard.sebrium.com",
     desc: "A school marketplace platform for students.",
     cta: "View Project ↗",
@@ -345,20 +345,7 @@ const SebriumIndustries: React.FC = () => {
       </section>
 
       {/* PROJECTS */}
-      <section id="projects" className="relative z-10 overflow-hidden bg-[#040913]/90 text-[#f6f9ff] px-6 md:px-12 py-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-25"
-          style={{
-            backgroundImage:
-              "linear-gradient(135deg, rgba(200,220,255,0.12) 1px, transparent 1px), linear-gradient(45deg, rgba(200,220,255,0.04) 1px, transparent 1px)",
-            backgroundSize: "36px 36px",
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#040913]/70 to-[#040913]"
-        />
+      <section id="projects" className="relative z-10 overflow-hidden text-[#f6f9ff] px-6 md:px-12 py-24">
         <div className="relative z-10">
         <h2 className="font-accent text-4xl md:text-6xl font-semibold tracking-[0.04em] mb-12">
           Projects
