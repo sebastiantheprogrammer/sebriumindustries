@@ -121,6 +121,29 @@ const Reveal: React.FC<{ children: ReactNode; className?: string; delay?: number
   );
 };
 
+function WebDevelopmentLogo() {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      el.src = "/project-logos/webdev.mp4";
+      el.play().catch(() => { /* Keep the poster when autoplay is disabled. */ });
+    }, { threshold: 0.6 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video ref={ref} muted playsInline preload="none" poster="/project-logos/webdev.webp"
+      aria-label="Sebrium Web Development" width={800} height={320}
+      className="pointer-events-none w-full max-w-[280px] shrink-0 mix-blend-screen" />
+  );
+}
+
 function AnimatedLogo() {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -362,10 +385,7 @@ const SebriumIndustries: React.FC = () => {
                     alt={p.name}
                     className={`h-10 w-auto max-w-[180px] object-contain transition duration-300 sm:h-12 sm:max-w-[220px] md:h-14 md:max-w-[230px] ${p.name === "Crusader Kitchen" ? "" : "invert"}`}
                   /> : (
-                    <div aria-label={p.name} className="flex flex-col items-center gap-1">
-                      <span className="font-sans text-4xl font-medium tracking-tight leading-none">Sebrium</span>
-                      <span className="font-accent text-[13px] font-semibold tracking-[0.08em]">Web Development</span>
-                    </div>
+                    <WebDevelopmentLogo />
                   )}
                   </div>
                   <p className="mt-7 max-w-[260px] leading-relaxed">{p.desc}</p>
@@ -383,8 +403,8 @@ const SebriumIndustries: React.FC = () => {
       {/* WEB DESIGN TEASER */}
       <section className="relative z-10 grid gap-12 px-6 py-24 md:grid-cols-[1fr_0.9fr] md:px-12">
         <Reveal>
-          <h2 className="font-accent text-4xl md:text-6xl font-semibold tracking-[0.04em] mb-8">
-            Web Design
+          <h2 className="font-accent text-[clamp(1.65rem,8vw,2.25rem)] md:text-[clamp(2rem,4.3vw,3.75rem)] leading-tight font-semibold tracking-[0.04em] mb-8">
+            Web Design and Development
           </h2>
           <BlurText
             as="p"
@@ -398,7 +418,7 @@ const SebriumIndustries: React.FC = () => {
             href="/web-design"
             className="font-accent mt-10 inline-block border border-white bg-white px-7 py-4 text-[15px] font-semibold uppercase tracking-[0.08em] text-[#101318] transition-transform hover:-translate-y-1"
           >
-            View Web Design ↗
+            View Web Design and Development ↗
           </a>
         </Reveal>
 
