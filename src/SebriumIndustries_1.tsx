@@ -179,7 +179,7 @@ const PROJECTS = [
   {
     id: "01",
     name: "ScheduleSnap",
-    logo: "/project-logos/schedulesnap.svg?v=2",
+    logo: "/project-logos/schedulesnap.svg?v=3",
     href: "https://schedulesnap.sebrium.com",
     desc: "Turn your school schedule into a clean app.",
     cta: "View Project ↗",
@@ -187,7 +187,7 @@ const PROJECTS = [
   {
     id: "02",
     name: "BellBoard",
-    logo: "/project-logos/bellboard.svg?v=2",
+    logo: "/project-logos/bellboard.svg?v=3",
     href: "https://bellboard.sebrium.com",
     desc: "A school marketplace platform for students.",
     cta: "View Project ↗",
