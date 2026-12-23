@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import BackgroundPaths from "./components/ui/background-paths";
 import Footer from "./components/ui/animated-footer";
-import SebriumHero from "./SebriumHero";
+import GooeyText from "./components/ui/gooey-text-morphing";
 
 /**
  * ---------------------------------------------------------------------------
@@ -120,6 +120,32 @@ const Reveal: React.FC<{ children: ReactNode; className?: string; delay?: number
     </div>
   );
 };
+
+function AnimatedLogo() {
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const el = video.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const alpha = el.canPlayType('video/webm; codecs="vp9"') && !/Apple/.test(navigator.vendor);
+    el.src = alpha ? "/Sebrium-Transparent.webm" : "/Sebrium.mp4";
+    el.style.filter = alpha ? "invert(1) hue-rotate(180deg)" : "none";
+    el.play().catch(() => setPlaying(false));
+  }, []);
+
+  return (
+    <div className="relative h-[140px] sm:h-[180px] md:h-[230px] lg:h-[280px]" role="img" aria-label="Sebrium Industries">
+      <img src="/Sebrium-Still.webp" alt="" className="absolute left-0 top-1/2 w-full -translate-y-1/2"
+        style={{ filter: "invert(1) hue-rotate(180deg)", opacity: playing ? 0 : 1 }} />
+      <video ref={video} muted playsInline preload="none" aria-hidden="true"
+        className="absolute left-0 top-1/2 w-full -translate-y-1/2"
+        style={{ opacity: playing ? 1 : 0 }}
+        onPlaying={() => setPlaying(true)} onEnded={() => setPlaying(false)}
+        onError={() => setPlaying(false)} />
+    </div>
+  );
+}
 
 /**
  * ---------------------------------------------------------------------------
@@ -241,16 +267,56 @@ const SebriumIndustries: React.FC = () => {
       <BackgroundPaths />
       {/* NAV */}
       <nav className="relative z-10 flex items-center justify-center px-6 md:px-12 py-6 md:min-h-[88px]">
-        <div className="flex items-center gap-3 sm:gap-9 font-mono text-[11px] sm:text-sm font-bold">
+        <div className="hidden md:flex gap-9 font-accent text-[15px] font-semibold tracking-[0.04em]">
           <a href="#projects" className="hover:opacity-60 transition-opacity">Projects</a>
           <a href="/web-design" className="hover:opacity-60 transition-opacity">Web Design</a>
           <a href="#about" className="hover:opacity-60 transition-opacity">About</a>
-          <a href="#timeline" className="hidden sm:block hover:opacity-60 transition-opacity">Timeline</a>
+          <a href="#timeline" className="hover:opacity-60 transition-opacity">Timeline</a>
           <a href="#contact" className="hover:opacity-60 transition-opacity">Contact</a>
         </div>
       </nav>
 
-      <SebriumHero />
+      {/* HERO */}
+      <header className="relative z-10 min-h-screen flex items-center justify-center px-6 md:px-12 pt-16 md:pt-20 pb-20 text-center">
+        <div className="w-full max-w-5xl flex flex-col items-center">
+          <Reveal className="w-full mix-blend-screen">
+            <AnimatedLogo />
+          </Reveal>
+          <Reveal delay={120}>
+            <p className="mt-5 font-accent text-[15px] font-semibold uppercase tracking-[0.16em] text-white">
+              Pronounced /Seb ree um/
+            </p>
+          </Reveal>
+          <Reveal delay={250} className="mt-8 flex w-full justify-center">
+            <GooeyText
+              texts={[
+                "Software ventures built to ship.",
+                "Digital products made to scale.",
+                "Useful tools designed to last.",
+              ]}
+              morphTime={2.2}
+              cooldownTime={2}
+              className="mx-auto flex h-14 w-full max-w-4xl items-center justify-center md:h-16"
+              textClassName="w-full whitespace-nowrap px-4 font-sans text-[22px] sm:text-[30px] md:text-[34px] font-semibold leading-none tracking-[-0.02em] text-white"
+            />
+          </Reveal>
+
+          <Reveal delay={500} className="mt-10 flex flex-wrap justify-center gap-5">
+            <a
+              href="#projects"
+              className="font-accent px-7 py-4 text-[15px] font-semibold uppercase tracking-[0.08em] border border-white bg-white text-[#101318] transition-transform hover:-translate-y-1"
+            >
+              Explore Projects ↗
+            </a>
+            <a
+              href="#contact"
+              className="font-accent px-7 py-4 text-[15px] font-semibold uppercase tracking-[0.08em] border border-white transition-transform hover:-translate-y-1"
+            >
+              Contact ↗
+            </a>
+          </Reveal>
+        </div>
+      </header>
 
       {/* ABOUT */}
       <section id="about" className="relative z-10 grid md:grid-cols-2 gap-16 md:gap-20 px-6 md:px-12 py-24">
