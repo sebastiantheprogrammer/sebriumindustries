@@ -23,3 +23,14 @@
     font-family: "Pinyon Script", cursive;
   }
 }
+
+html { color-scheme: dark; background: #040913; }
+body { color: #f6f9ff; }
+.isolate::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 36%, #162a42, #040913 68%);
+}

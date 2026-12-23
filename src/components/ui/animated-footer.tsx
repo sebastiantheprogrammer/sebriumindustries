@@ -82,7 +82,7 @@ const Footer: React.FC<FooterProps> = ({
   return (
     <footer
       ref={footerRef}
-      className="relative flex min-h-[70vh] w-full select-none flex-col justify-between bg-white text-black lg:min-h-screen"
+      className="relative flex min-h-[70vh] w-full select-none flex-col justify-between bg-[#040913] text-[#f6f9ff] lg:min-h-screen"
     >
       <div className="mx-auto flex w-full max-w-7xl flex-col justify-between gap-4 px-6 pb-24 pt-8 md:flex-row md:px-12">
         <div className="space-y-2">
@@ -123,7 +123,7 @@ const Footer: React.FC<FooterProps> = ({
       <div
         id="waveContainer"
         aria-hidden="true"
-        className="bg-white"
+        className="bg-[#040913]"
         style={{ overflow: "hidden", height: 200 }}
       >
         <div style={{ marginTop: 0 }}>
@@ -136,7 +136,7 @@ const Footer: React.FC<FooterProps> = ({
               className="wave-segment"
               style={{
                 height: `${index + 1}px`,
-                backgroundColor: "rgb(0, 0, 0)",
+                backgroundColor: "rgb(211, 227, 247)",
                 transition: "transform 0.1s ease",
                 willChange: "transform",
                 marginTop: "-2px",
