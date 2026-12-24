@@ -147,25 +147,55 @@ function WebDevelopmentLogo() {
 function AnimatedLogo() {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const [useAnimatedImage, setUseAnimatedImage] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const logoFilter = "invert(1) hue-rotate(180deg)";
 
   useEffect(() => {
     const el = video.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const alpha = el.canPlayType('video/webm; codecs="vp9"') && !/Apple/.test(navigator.vendor);
-    el.src = alpha ? "/Sebrium-Transparent.webm" : "/Sebrium.mp4";
-    el.style.filter = alpha ? "invert(1) hue-rotate(180deg)" : "none";
-    el.play().catch(() => setPlaying(false));
+
+    // Safari can decode VP9 without preserving the alpha channel. Use a
+    // genuinely transparent animated WebP on Apple browsers instead.
+    const appleBrowser = /Apple/i.test(navigator.vendor) || /iPad|iPhone|iPod/i.test(navigator.userAgent);
+    const supportsAlphaVideo = !appleBrowser && Boolean(el.canPlayType('video/webm; codecs="vp9"'));
+    if (!supportsAlphaVideo) {
+      setUseAnimatedImage(true);
+      return;
+    }
+
+    let cancelled = false;
+    el.src = "/Sebrium-Transparent.webm";
+    el.play().catch(() => {
+      if (!cancelled) {
+        setPlaying(false);
+        setUseAnimatedImage(true);
+      }
+    });
+    return () => {
+      cancelled = true;
+      el.pause();
+    };
   }, []);
+
+  const imagePlaying = useAnimatedImage && imageLoaded;
 
   return (
     <div className="relative h-[140px] sm:h-[180px] md:h-[230px] lg:h-[280px]" role="img" aria-label="Sebrium Industries">
       <img src="/Sebrium-Still.webp" alt="" className="absolute left-0 top-1/2 w-full -translate-y-1/2"
-        style={{ filter: "invert(1) hue-rotate(180deg)", opacity: playing ? 0 : 1 }} />
+        style={{ filter: logoFilter, opacity: playing || imagePlaying ? 0 : 1 }} />
+      {useAnimatedImage && (
+        <img src="/Sebrium-Transparent-Apple.webp?v=1" alt="" aria-hidden="true"
+          className="absolute left-0 top-1/2 w-full -translate-y-1/2"
+          style={{ filter: logoFilter, opacity: imageLoaded ? 1 : 0 }}
+          onLoad={() => setImageLoaded(true)}
+          onError={() => { setImageLoaded(false); setUseAnimatedImage(false); }} />
+      )}
       <video ref={video} muted playsInline preload="none" aria-hidden="true"
         className="absolute left-0 top-1/2 w-full -translate-y-1/2"
-        style={{ opacity: playing ? 1 : 0 }}
+        style={{ filter: logoFilter, opacity: playing && !imagePlaying ? 1 : 0 }}
         onPlaying={() => setPlaying(true)} onEnded={() => setPlaying(false)}
-        onError={() => setPlaying(false)} />
+        onError={() => { setPlaying(false); setUseAnimatedImage(true); }} />
     </div>
   );
 }
@@ -302,7 +332,7 @@ const SebriumIndustries: React.FC = () => {
       {/* HERO */}
       <header className="relative z-10 min-h-screen flex items-center justify-center px-6 md:px-12 pt-16 md:pt-20 pb-20 text-center">
         <div className="w-full max-w-5xl flex flex-col items-center">
-          <Reveal className="w-full mix-blend-screen">
+          <Reveal className="w-full">
             <AnimatedLogo />
           </Reveal>
           <Reveal delay={120}>
