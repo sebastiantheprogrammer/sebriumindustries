@@ -15,7 +15,7 @@ export default {
           "Arial",
           "sans-serif",
         ],
-        accent: ['"Bitcount Prop Single"', "monospace"],
+        accent: ['"Chakra Petch"', "sans-serif"],
         script: ['"Pinyon Script"', "cursive"],
       },
     },
