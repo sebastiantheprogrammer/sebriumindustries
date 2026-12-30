@@ -355,9 +355,8 @@ const SebriumIndustries: React.FC = () => {
   return (
     <div className="relative isolate text-[#f6f9ff] font-sans antialiased overflow-x-hidden">
       <BackgroundPaths />
-      <nav className="relative z-10 mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 py-6 md:min-h-[88px] md:px-12" aria-label="Main navigation">
-        <a href="#" className="font-accent text-sm font-semibold tracking-[0.12em]">SEBRIUM INDUSTRIES</a>
-        <div className="flex flex-wrap gap-x-5 gap-y-3 font-accent text-sm font-semibold tracking-[0.04em] md:gap-x-8 md:text-[15px]">
+      <nav className="relative z-10 mx-auto flex max-w-[1600px] items-center justify-center px-6 py-6 md:min-h-[88px] md:px-12" aria-label="Main navigation">
+        <div className="flex flex-wrap justify-center gap-x-5 gap-y-3 font-accent text-sm font-semibold tracking-[0.04em] md:gap-x-9 md:text-[15px]">
           <a href="#services" className="hover:opacity-60 transition-opacity">Services</a>
           <a href="#projects" className="hover:opacity-60 transition-opacity">Projects</a>
           <a href="#process" className="hover:opacity-60 transition-opacity">Process</a>
@@ -367,33 +366,30 @@ const SebriumIndustries: React.FC = () => {
       </nav>
 
       <main>
-        {/* The original animated logo, GooeyText, and background remain intact. */}
-        <header className="relative z-10 flex min-h-[calc(100vh-88px)] items-center justify-center px-6 pb-16 pt-6 text-center md:px-12 md:pb-24">
+        {/* Keep the original logo, morphing text, and animated background. */}
+        <header className="relative z-10 flex min-h-[calc(100svh-88px)] items-center justify-center px-6 pb-20 text-center md:px-12 md:pb-28">
           <div className="flex w-full max-w-5xl flex-col items-center">
             <Reveal className="w-full max-w-[800px]">
               <AnimatedLogo />
             </Reveal>
-            <Reveal delay={120}>
-              <p className="font-accent text-[13px] font-semibold uppercase tracking-[0.16em] text-white md:text-[15px]">Pronounced /Seb ree um/</p>
+            <h1 className="sr-only">Sebrium builds custom software, websites, and digital products</h1>
+            <Reveal delay={180} className="mt-4 flex w-full justify-center">
+              <div aria-hidden="true" className="w-full">
+                <GooeyText
+                  texts={["Custom software.", "Web development.", "Digital products."]}
+                  morphTime={2.2}
+                  cooldownTime={2}
+                  className="mx-auto flex h-14 w-full max-w-4xl items-center justify-center md:h-16"
+                  textClassName="w-full whitespace-nowrap px-2 font-sans text-[27px] sm:text-[35px] md:text-[44px] font-semibold leading-none tracking-[-0.035em] text-white"
+                />
+              </div>
             </Reveal>
-            <Reveal delay={180} className="mt-8">
-              <h1 className="mx-auto max-w-4xl text-4xl font-semibold leading-[1.04] tracking-[-0.035em] sm:text-5xl md:text-[66px]">
-                We build software for better business.
-              </h1>
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 md:text-xl">
-                Custom software, workflow automation, and professional websites. We help businesses solve real operational problems and build products of our own.
+            <Reveal delay={250} className="mt-3">
+              <p className="mx-auto max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
+                We build technology that helps businesses work better.
               </p>
             </Reveal>
-            <Reveal delay={250} className="mt-5 flex w-full justify-center">
-              <GooeyText
-                texts={["Software ventures built to ship.", "Digital products made to scale.", "Useful tools designed to last."]}
-                morphTime={2.2}
-                cooldownTime={2}
-                className="mx-auto flex h-12 w-full max-w-4xl items-center justify-center md:h-16"
-                textClassName="w-full whitespace-nowrap px-2 font-sans text-[15px] sm:text-[23px] md:text-[30px] font-semibold leading-none tracking-[-0.02em] text-white"
-              />
-            </Reveal>
-            <Reveal delay={500} className="mt-8 flex flex-wrap justify-center gap-4">
+            <Reveal delay={400} className="mt-8 flex flex-wrap justify-center gap-4">
               <a href="#contact" className="font-accent border border-white bg-white px-7 py-4 text-[15px] font-semibold uppercase tracking-[0.08em] text-[#101318] transition-transform hover:-translate-y-1">Discuss a project ↗</a>
               <a href="#projects" className="font-accent border border-white px-7 py-4 text-[15px] font-semibold uppercase tracking-[0.08em] transition-transform hover:-translate-y-1">See our work ↗</a>
             </Reveal>
