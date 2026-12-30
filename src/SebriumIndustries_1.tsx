@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import BackgroundPaths from "./components/ui/background-paths";
 import Footer from "./components/ui/animated-footer";
-import GooeyText from "./components/ui/gooey-text-morphing";
 
 /**
  * ---------------------------------------------------------------------------
@@ -366,24 +365,15 @@ const SebriumIndustries: React.FC = () => {
       </nav>
 
       <main>
-        {/* Keep the original logo, morphing text, and animated background. */}
-        <header className="relative z-10 flex min-h-[calc(100svh-88px)] items-center justify-center px-6 pb-20 text-center md:px-12 md:pb-28">
+        {/* Keep the original animated logo and background with a static heading. */}
+        <header className="relative z-10 flex min-h-[calc(100svh-88px)] items-center justify-center px-6 pb-12 pt-6 text-center md:px-12 md:pb-20 md:pt-8">
           <div className="flex w-full max-w-5xl flex-col items-center">
             <Reveal className="w-full">
               <AnimatedLogo />
             </Reveal>
-            <h1 className="sr-only">Sebrium builds custom software, websites, and digital products</h1>
-            <Reveal delay={180} className="mt-4 flex w-full justify-center">
-              <div aria-hidden="true" className="w-full">
-                <GooeyText
-                  texts={["Custom software.", "Web development.", "Digital products."]}
-                  morphTime={2.2}
-                  cooldownTime={2}
-                  className="mx-auto flex h-14 w-full max-w-4xl items-center justify-center md:h-16"
-                  textClassName="w-full whitespace-nowrap px-2 font-sans text-[27px] sm:text-[35px] md:text-[44px] font-semibold leading-none tracking-[-0.035em] text-white"
-                />
-              </div>
-            </Reveal>
+            <div className="mt-4 flex w-full justify-center">
+              <h1 className="mx-auto flex min-h-14 max-w-4xl items-center justify-center px-2 font-sans text-[27px] font-semibold leading-tight tracking-[-0.035em] text-white sm:text-[35px] md:min-h-16 md:text-[44px]">Custom software, websites &amp; digital products.</h1>
+            </div>
             <Reveal delay={250} className="mt-3">
               <p className="mx-auto max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
                 We build technology that helps businesses work better.
