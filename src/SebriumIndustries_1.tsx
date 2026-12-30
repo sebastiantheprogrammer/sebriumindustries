@@ -361,7 +361,7 @@ const SebriumIndustries: React.FC = () => {
           <a href="#projects" className="hover:opacity-60 transition-opacity">Projects</a>
           <a href="#process" className="hover:opacity-60 transition-opacity">Process</a>
           <a href="#about" className="hover:opacity-60 transition-opacity">About</a>
-          <a href="#contact" className="hover:opacity-60 transition-opacity">Contact ↗</a>
+          <a href="#contact" className="hover:opacity-60 transition-opacity">Contact</a>
         </div>
       </nav>
 
@@ -369,7 +369,7 @@ const SebriumIndustries: React.FC = () => {
         {/* Keep the original logo, morphing text, and animated background. */}
         <header className="relative z-10 flex min-h-[calc(100svh-88px)] items-center justify-center px-6 pb-20 text-center md:px-12 md:pb-28">
           <div className="flex w-full max-w-5xl flex-col items-center">
-            <Reveal className="w-full max-w-[800px]">
+            <Reveal className="w-full">
               <AnimatedLogo />
             </Reveal>
             <h1 className="sr-only">Sebrium builds custom software, websites, and digital products</h1>
